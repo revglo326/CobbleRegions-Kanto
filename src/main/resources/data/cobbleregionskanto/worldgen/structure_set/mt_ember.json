@@ -1,0 +1,15 @@
+{
+    "structures": [
+        {
+            "weight": 4,
+            "structure": "cobbleregionskanto:mtember/mt_ember"
+        }
+    ],
+    "placement": {
+        "type": "minecraft:random_spread",
+        "separation": 80,
+        "spacing": 240,
+        "spread_type": "triangular",
+        "salt": 1154326
+    }
+}

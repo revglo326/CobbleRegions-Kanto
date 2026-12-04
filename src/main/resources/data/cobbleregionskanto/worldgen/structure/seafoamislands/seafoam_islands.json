@@ -1,6 +1,15 @@
 {
     "type": "lithostitched:jigsaw",
-    "biomes": "#cobbleregionskanto:has_structure/seafoamislands_biomes",
+    "biomes": {
+        "type": "neoforge:and",
+        "values": [
+            "#c:is_deep_ocean",
+            {
+                "type": "neoforge:not",
+                "value": "#c:is_cold"
+            }
+        ]
+    },
     "step": "surface_structures",
     "spawn_overrides": {
         "monster": {
@@ -16,6 +25,6 @@
     },
     "start_pool": "cobbleregionskanto:seafoamislands/seafoam_islands",
     "size": 4,
-    "terrain_adaptation": "beard_box",
+    "terrain_adaptation": "none",
     "liquid_settings": "ignore_waterlogging"
 }

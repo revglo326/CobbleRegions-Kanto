@@ -27,7 +27,7 @@
       "id": "greeting3",
       "input": "q.dialogue.set_page(v.landing_page);",
       "lines": [
-        "I'm spurred to continue my studies, which is wy I like keeping my fossils polished."
+        "I'm spurred to continue my studies, which is why I like keeping my fossils polished."
       ],
       "speaker": "npc"
     },
