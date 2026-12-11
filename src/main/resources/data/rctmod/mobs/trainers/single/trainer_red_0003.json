@@ -4,8 +4,8 @@
     "is_void"
   ],
   "biomeTagWhitelist": [
-    "has_structure/viridiancity",
-    "has_structure/pallettown"
+    "has_structure/viridiancity_biomes",
+    "has_structure/pallettown_biomes"
   ],
   "maxTrainerDefeats": 1,
   "maxTrainerWins": -1,

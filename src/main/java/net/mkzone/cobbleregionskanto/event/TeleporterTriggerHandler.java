@@ -29,13 +29,16 @@ public class TeleporterTriggerHandler {
 
         BlockPos posUnderPlayer = player.blockPosition().below();
         if (level.getBlockState(posUnderPlayer).getBlock() == ModBlocks.TELEPORTER.get()) {
-
             if (level.getBlockEntity(posUnderPlayer) instanceof TeleporterBlockEntity teleporter) {
                 TeleporterManager manager = TeleporterManager.get((ServerLevel) level);
                 GlobalPos destination = manager.getDestination(teleporter.getUUID());
 
-                if (destination != null) {
-                    executeTeleport(player, (ServerLevel) level, destination);
+                if (destination != null && player.getServer() != null) {
+                    player.getServer().execute(() -> {
+                        if (player.isAlive() && !player.hasDisconnected()) {
+                            executeTeleport(player, (ServerLevel) level, destination);
+                        }
+                    });
                 }
             }
         }
@@ -46,14 +49,21 @@ public class TeleporterTriggerHandler {
         if (targetLevel == null) return;
 
         BlockPos targetPos = destination.pos();
+        targetLevel.getChunk(targetPos);
+
+        double destX = targetPos.getX() + 0.5D;
+        double destY = targetPos.getY() + 1.0D;
+        double destZ = targetPos.getZ() + 0.5D;
 
         currentLevel.playSound(null, player.getX(), player.getY(), player.getZ(),
                 SoundEvents.PORTAL_TRAVEL, SoundSource.BLOCKS, 0.25F, 1.0F);
 
-        player.teleportTo(targetLevel, targetPos.getX() + 0.5D, targetPos.getY() + 1.0D, targetPos.getZ() + 0.5D,
-                player.getYRot(), player.getXRot());
+        player.setDeltaMovement(0.0D, 0.0D, 0.0D);
+        player.hurtMarked = true;
 
-        targetLevel.playSound(null, targetPos.getX() + 0.5D, targetPos.getY() + 1.0D, targetPos.getZ() + 0.5D,
+        player.teleportTo(targetLevel, destX, destY, destZ, player.getYRot(), player.getXRot());
+
+        targetLevel.playSound(null, destX, destY, destZ,
                 SoundEvents.PORTAL_TRAVEL, SoundSource.BLOCKS, 0.25F, 1.0F);
 
         player.resetFallDistance();

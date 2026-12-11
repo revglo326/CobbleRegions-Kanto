@@ -5,7 +5,7 @@
     "is_end"
   ],
   "biomeTagWhitelist": [
-    "has_structure/fuchsiacity"
+    "has_structure/fuchsiacity_biomes"
   ],
   "maxTrainerDefeats": 1,
   "maxTrainerWins": -1,

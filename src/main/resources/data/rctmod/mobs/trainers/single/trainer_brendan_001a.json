@@ -5,7 +5,7 @@
     "is_end"
   ],
   "biomeTagWhitelist": [
-    "has_structure/viridiancity"
+    "has_structure/viridiancity_biomes"
   ],
   "maxTrainerDefeats": 1,
   "maxTrainerWins": -1,
